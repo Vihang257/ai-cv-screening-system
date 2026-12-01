@@ -1,0 +1,57 @@
+# CV Screening, Shortlisting & Email Automation System – Overview & Quick Start
+
+## 1. Project Overview
+
+This application automates the initial CV screening workflow. It accepts batches of resumes in PDF, JPG, and PNG formats, extracts candidate information locally, evaluates each profile against a Job Description using an LLM, categorizes candidates, displays results on an interactive dashboard, and sends automated SMTP emails for shortlisted candidates with duplicate-send protection.
+
+**Technologies Used:**
+* **Frontend / Dashboard:** Streamlit
+* **PDF & Image Extraction:** PyMuPDF (`fitz`) for digital PDFs; Pillow + RapidOCR (`rapidocr-onnxruntime`) for image resumes and scanned PDFs (runs locally without requiring Tesseract).
+* **AI Evaluation:** Google Gemini (`google-genai` SDK) with Pydantic structured JSON outputs.
+* **Database & Safeguards:** SQLite (`sqlite3`) to log evaluations and prevent duplicate email notifications.
+* **Email Automation:** Python `smtplib` (supports Gmail App Passwords or any standard SMTP server).
+
+---
+
+## 2. AI-Based Matching & Shortlisting Logic
+
+Rather than relying on simple keyword matching, the system uses Gemini to perform a semantic evaluation of each candidate's full profile against the Job Description. It recognizes equivalent and transferable technologies (for example, Flask/Django experience for a FastAPI requirement) and evaluates actual project depth and work impact.
+
+Each CV is scored from 0 to 100 across five weighted criteria:
+* **Technical Skills:** 30%
+* **Work Experience:** 25%
+* **Project Relevance & Depth:** 20%
+* **Overall Profile Relevance:** 15%
+* **Educational Qualification:** 10%
+
+The final weighted score is computed deterministically and used to assign a category along with a plain-English explanation:
+* **Shortlisted (Score >= 75):** Strong profile fit with a valid email address extracted. Automatically triggers internal recruitment notification (with CV attached) and candidate confirmation email.
+* **Manual Review (Score 50–74, or Edge Cases):** Partial/transferable match, insufficient readable text, or a strong candidate missing a valid email address.
+* **Rejected (Score < 50):** Profile does not meet core job requirements.
+
+To prevent duplicate emails on repeated runs, sent notifications are tracked in SQLite by Job Description and candidate email address.
+
+---
+
+## 3. Quick Setup Guide (Using the Zip File)
+
+1. **Unzip the project:**
+   Extract `cv-screening-system.zip` and open a terminal inside the extracted `cv-screening-system` folder.
+2. **Create a virtual environment & install dependencies:**
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   ```
+3. **Configure your credentials (`.env`):**
+   Copy `.env.example` to `.env` and add:
+   * Your `GEMINI_API_KEY` (and optional `GEMINI_MODEL`, default `gemini-2.5-flash`).
+   * Your SMTP credentials (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`) and `RECRUITER_EMAIL`. *(If SMTP credentials are left blank, the app automatically runs in safe Dry-Run simulation mode.)*
+4. **Run the dashboard:**
+   ```bash
+   streamlit run app.py
+   ```
+5. **Test:**
+   Sample test files (a sample Job Description and dummy CVs in PDF, PNG, and JPG formats) are already included inside the `sample_data/` folder.
+
+*For detailed step-by-step instructions—including how to generate a Gmail App Password and test candidate/recruiter emails—please refer to **`README.md`** inside the unzipped folder.*
