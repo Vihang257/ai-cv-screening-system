@@ -1,0 +1,15 @@
+Job Title: Backend Software Engineer
+Location: Hybrid / Remote
+Experience: 2+ years in backend software development
+
+Responsibilities:
+- Design, build, and maintain scalable RESTful APIs and microservices using Python (FastAPI or Django).
+- Architect relational database schemas and optimize complex queries in PostgreSQL or MySQL.
+- Containerize and deploy services using Docker and CI/CD pipelines on cloud platforms (AWS/GCP).
+- Write clean, modular, unit-tested code and collaborate with frontend and DevOps teams.
+
+Required Qualifications & Skills:
+- Bachelor's degree in Computer Science, Software Engineering, or related technical field.
+- Strong proficiency in Python, SQL (PostgreSQL/MySQL), REST APIs, Git, and Docker.
+- Hands-on experience with caching (Redis), message queues, or cloud deployment (AWS/GCP).
+- Strong debugging, system design, and problem-solving skills.
